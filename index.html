@@ -1,722 +1,1114 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Green Network - Protect Earth</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        :root {
-            --primary: #2e7d32;
-            --secondary: #4caf50;
-            --accent: #8bc34a;
-            --light: #e8f5e9;
-            --dark: #1b5e20;
-            --text: #333333;
-            --white: #ffffff;
-        }
-
-        body {
-            background-color: var(--light);
-            color: var(--text);
-            line-height: 1.6;
-        }
-
-        header {
-            background: linear-gradient(to right, var(--primary), var(--secondary));
-            color: var(--white);
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.8rem;
-            font-weight: 700;
-        }
-
-        .logo i {
-            font-size: 2rem;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-        }
-
-        nav ul li {
-            margin-left: 2rem;
-        }
-
-        nav ul li a {
-            color: var(--white);
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            padding: 0.5rem 0;
-            position: relative;
-        }
-
-        nav ul li a:hover {
-            color: var(--accent);
-        }
-
-        nav ul li a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background-color: var(--accent);
-            transition: width 0.3s ease;
-        }
-
-        nav ul li a:hover::after {
-            width: 100%;
-        }
-
-        .hero {
-            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2073&q=80');
-            background-size: cover;
-            background-position: center;
-            height: 80vh;
-            display: flex;
-            align-items: center;
-            text-align: center;
-            color: var(--white);
-        }
-
-        .hero-content {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            margin-bottom: 2rem;
-        }
-
-        .btn {
-            display: inline-block;
-            background-color: var(--accent);
-            color: var(--white);
-            padding: 0.8rem 2rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .btn:hover {
-            background-color: var(--primary);
-            transform: translateY(-3px);
-            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
-        }
-
-        section {
-            padding: 5rem 0;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        .section-title h2 {
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-            position: relative;
-            display: inline-block;
-        }
-
-        .section-title h2::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 4px;
-            background-color: var(--accent);
-            border-radius: 2px;
-        }
-
-        .section-title p {
-            color: var(--text);
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .about-img {
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        .about-img img {
-            width: 100%;
-            height: auto;
-            display: block;
-            transition: transform 0.5s ease;
-        }
-
-        .about-img:hover img {
-            transform: scale(1.05);
-        }
-
-        .about-text h3 {
-            font-size: 1.8rem;
-            margin-bottom: 1.5rem;
-            color: var(--dark);
-        }
-
-        .about-text p {
-            margin-bottom: 1.5rem;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .stat-item {
-            text-align: center;
-            padding: 2rem 1rem;
-            background-color: var(--white);
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease;
-        }
-
-        .stat-item:hover {
-            transform: translateY(-10px);
-        }
-
-        .stat-item i {
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-        }
-
-        .stat-item h3 {
-            font-size: 2.5rem;
-            color: var(--dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-item p {
-            color: var(--text);
-        }
-
-        .initiatives {
-            background-color: var(--white);
-        }
-
-        .initiatives-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-        }
-
-        .initiative-card {
-            background-color: var(--light);
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease;
-        }
-
-        .initiative-card:hover {
-            transform: translateY(-10px);
-        }
-
-        .initiative-img {
-            height: 200px;
-            overflow: hidden;
-        }
-
-        .initiative-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .initiative-card:hover .initiative-img img {
-            transform: scale(1.1);
-        }
-
-        .initiative-content {
-            padding: 1.5rem;
-        }
-
-        .initiative-content h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: var(--dark);
-        }
-
-        .initiative-content p {
-            margin-bottom: 1.5rem;
-        }
-
-        .cta {
-            background: linear-gradient(to right, var(--primary), var(--secondary));
-            color: var(--white);
-            text-align: center;
-            padding: 5rem 0;
-        }
-
-        .cta h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .cta p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .cta .btn {
-            background-color: var(--white);
-            color: var(--primary);
-        }
-
-        .cta .btn:hover {
-            background-color: var(--accent);
-            color: var(--white);
-        }
-
-        footer {
-            background-color: var(--dark);
-            color: var(--white);
-            padding: 3rem 0 1rem;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .footer-column h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1.5rem;
-            position: relative;
-            padding-bottom: 10px;
-        }
-
-        .footer-column h3::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 40px;
-            height: 2px;
-            background-color: var(--accent);
-        }
-
-        .footer-column p {
-            margin-bottom: 1rem;
-        }
-
-        .footer-links {
-            list-style: none;
-        }
-
-        .footer-links li {
-            margin-bottom: 0.8rem;
-        }
-
-        .footer-links li a {
-            color: var(--light);
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .footer-links li a:hover {
-            color: var(--accent);
-            padding-left: 5px;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .social-links a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background-color: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            color: var(--white);
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .social-links a:hover {
-            background-color: var(--accent);
-            transform: translateY(-5px);
-        }
-
-        .copyright {
-            text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .mobile-menu {
-            display: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        @media (max-width: 992px) {
-            .about-content {
-                grid-template-columns: 1fr;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星港智运 STARPORT | 全球智慧供应链与国际物流官网</title>
+  <meta name="description" content="星港智运提供海运、空运、中欧班列、海外仓储及智能清关一站式国际物流服务，覆盖全球180+国家与地区。" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#050C16',
+              900: '#091526',
+              800: '#0F223D',
+              700: '#173257',
+            },
+            signal: {
+              500: '#FF5A1F',
+              600: '#E0440C',
+              400: '#FF7A48',
+            },
+            steel: {
+              50: '#F4F7FA',
+              100: '#E8EEF5',
+              200: '#CFDCEB',
+              500: '#64748B',
+              700: '#334155',
             }
-            
-            .initiatives-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            
-            .footer-content {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            
-            .stats {
-                grid-template-columns: repeat(2, 1fr);
-            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans SC"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
         }
+      }
+    };
+  </script>
 
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-            
-            .hero p {
-                font-size: 1.1rem;
-            }
-            
-            nav ul {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
-                background-color: var(--primary);
-                flex-direction: column;
-                padding: 1rem 0;
-                text-align: center;
-                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
-            }
-            
-            nav ul.active {
-                display: flex;
-            }
-            
-            nav ul li {
-                margin: 0;
-                padding: 0.8rem 0;
-            }
-            
-            .mobile-menu {
-                display: block;
-            }
-            
-            .initiatives-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .footer-content {
-                grid-template-columns: 1fr;
-            }
-            
-            .stats {
-                grid-template-columns: 1fr;
-            }
-        }
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
-        /* Animation for stats counter */
-        .counter {
-            transition: all 0.5s ease;
-        }
-    </style>
+  <style>
+    :root {
+      --bg-dark: #050C16;
+      --accent: #FF5A1F;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+      background-color: #F4F7FA;
+      color: #091526;
+      overflow-x: hidden;
+    }
+
+    /* Subtle architectural grid background */
+    .bg-tech-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+
+    .bg-light-grid {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(9, 21, 38, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(9, 21, 38, 0.04) 1px, transparent 1px);
+    }
+
+    /* Animated shipping route dash */
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -48;
+      }
+    }
+    .route-dash {
+      stroke-dasharray: 8 8;
+      animation: dashFlow 2.2s linear infinite;
+    }
+
+    /* Pulse beacon */
+    @keyframes beacon {
+      0% { transform: scale(1); opacity: 0.9; }
+      70% { transform: scale(2.4); opacity: 0; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    .beacon-ring {
+      animation: beacon 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #091526;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27446E;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF5A1F;
+    }
+  </style>
 </head>
-<body>
-    <!-- Header -->
-    <header>
-        <div class="container nav-container">
-            <div class="logo">
-                <i class="fas fa-seedling"></i>
-                <span>Green Network</span>
-            </div>
-            <nav>
-                <div class="mobile-menu">
-                    <i class="fas fa-bars"></i>
-                </div>
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#initiatives">Initiatives</a></li>
-                    <li><a href="#get-involved">Get Involved</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
+<body class="antialiased selection:bg-signal-500 selection:text-white">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-navy-950 text-slate-400 text-xs border-b border-white/10 hidden md:block">
+    <div class="max-w-7xl mx-auto px-6 h-9 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <span class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          全球调度中心运行正常 · 24/7 全天候响应
+        </span>
+        <span class="font-mono">AEO 高级认证企业 · ISO 9001 / 28000</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="#tracking" class="hover:text-white transition-colors">运单实时追踪</a>
+        <a href="#quote" class="hover:text-white transition-colors">在线运费估算</a>
+        <span class="font-mono text-white">400-880-9527</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navbar -->
+  <header id="navbar" class="sticky top-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-white/10 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 md:h-20 flex items-center justify-between">
+      <!-- Brand -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-lg bg-signal-500 flex items-center justify-center shadow-lg shadow-signal-500/25 group-hover:scale-105 transition-transform">
+          <i data-lucide="compass" class="w-6 h-6 text-white"></i>
         </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="container hero-content">
-            <h1>Protect Our Planet, Preserve Our Future</h1>
-            <p>Join the global movement to create a sustainable world through conservation, education, and community action.</p>
-            <a href="#get-involved" class="btn">Join Our Network</a>
+        <div>
+          <div class="text-white font-bold text-lg tracking-tight leading-none">星港智运</div>
+          <div class="text-[10px] font-mono tracking-[0.2em] text-slate-400 mt-1">STARPORT LOGISTICS</div>
         </div>
-    </section>
+      </a>
 
-    <!-- About Section -->
-    <section id="about">
-        <div class="container">
-            <div class="section-title">
-                <h2>About Green Network</h2>
-                <p>We are a global community dedicated to environmental protection and sustainable development.</p>
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#services" class="hover:text-white transition-colors">核心业务</a>
+        <a href="#tracking" class="hover:text-white transition-colors">运单追踪</a>
+        <a href="#quote" class="hover:text-white transition-colors">智能报价</a>
+        <a href="#network" class="hover:text-white transition-colors">全球网络</a>
+        <a href="#advantages" class="hover:text-white transition-colors">数字赋能</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="hidden md:flex items-center gap-3">
+        <a href="#tracking" class="px-4 py-2 text-sm font-medium text-slate-200 hover:text-white border border-white/15 rounded-lg hover:bg-white/5 transition-all">
+          查件入口
+        </a>
+        <button onclick="openContactModal()" class="px-5 py-2.5 text-sm font-semibold text-white bg-signal-500 hover:bg-signal-600 rounded-lg shadow-lg shadow-signal-500/25 transition-all flex items-center gap-2">
+          <span>定制物流方案</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="lg:hidden p-2 text-slate-300 hover:text-white" aria-label="打开菜单">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-navy-950 border-t border-white/10 px-6 py-5 space-y-4">
+      <a href="#services" class="block text-slate-200 hover:text-signal-500 font-medium" onclick="toggleMobileMenu()">核心业务</a>
+      <a href="#tracking" class="block text-slate-200 hover:text-signal-500 font-medium" onclick="toggleMobileMenu()">运单追踪</a>
+      <a href="#quote" class="block text-slate-200 hover:text-signal-500 font-medium" onclick="toggleMobileMenu()">智能报价</a>
+      <a href="#network" class="block text-slate-200 hover:text-signal-500 font-medium" onclick="toggleMobileMenu()">全球网络</a>
+      <a href="#advantages" class="block text-slate-200 hover:text-signal-500 font-medium" onclick="toggleMobileMenu()">数字赋能</a>
+      <button onclick="toggleMobileMenu(); openContactModal();" class="w-full py-3 bg-signal-500 text-white font-semibold rounded-lg">
+        定制物流方案
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative bg-navy-900 bg-tech-grid text-white overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
+    <!-- Ambient Glow -->
+    <div class="absolute -top-32 -right-32 w-[540px] h-[540px] bg-signal-500/15 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-0 left-1/4 w-[420px] h-[420px] bg-blue-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Left Column -->
+        <div class="lg:col-span-7 space-y-8">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-signal-400">
+            <span class="w-2 h-2 rounded-full bg-signal-500"></span>
+            GLOBAL FREIGHT &amp; DIGITAL SUPPLY CHAIN
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
+            连接全球贸易动脉<br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-slate-400">
+              让每一票货物
+            </span>
+            <span class="text-signal-500">准时抵达</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+            星港智运整合全球海运、空运、中欧班列与智能海外仓网络，为跨境电商与制造企业提供端到端可视、可控、可预测的数字化国际物流解决方案。
+          </p>
+
+          <!-- Quick Tracking Bar in Hero -->
+          <div class="bg-navy-950/90 border border-white/15 rounded-2xl p-3 sm:p-4 shadow-2xl max-w-2xl">
+            <form onsubmit="handleHeroTrack(event)" class="flex flex-col sm:flex-row gap-3">
+              <div class="relative flex-1">
+                <i data-lucide="package-search" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input
+                  id="hero-track-input"
+                  type="text"
+                  placeholder="输入运单号 / 提单号 / 集装箱号，如 SP2026120388"
+                  class="w-full pl-11 pr-4 py-3.5 bg-navy-900 border border-white/10 rounded-xl text-sm font-mono text-white placeholder:text-slate-500 focus:outline-none focus:border-signal-500 transition-colors"
+                />
+              </div>
+              <button type="submit" class="px-6 py-3.5 bg-signal-500 hover:bg-signal-600 text-white font-semibold rounded-xl transition-all flex items-center justify-center gap-2 whitespace-nowrap shadow-lg shadow-signal-500/20">
+                <span>实时追踪</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </form>
+            <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+              <span>示例单号：</span>
+              <button type="button" onclick="quickTrack('SP2026120388')" class="font-mono px-2 py-0.5 rounded bg-white/5 hover:bg-signal-500/20 hover:text-signal-400 border border-white/10 transition-colors">SP2026120388 (海运)</button>
+              <button type="button" onclick="quickTrack('SP2026119042')" class="font-mono px-2 py-0.5 rounded bg-white/5 hover:bg-signal-500/20 hover:text-signal-400 border border-white/10 transition-colors">SP2026119042 (空运)</button>
+              <button type="button" onclick="quickTrack('SP2026120115')" class="font-mono px-2 py-0.5 rounded bg-white/5 hover:bg-signal-500/20 hover:text-signal-400 border border-white/10 transition-colors">SP2026120115 (班列)</button>
             </div>
-            <div class="about-content">
-                <div class="about-img">
-                    <img src="https://images.unsplash.com/photo-1507591064344-4c6ce005b128?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Team planting trees">
-                </div>
-                <div class="about-text">
-                    <h3>Our Mission</h3>
-                    <p>Green Network is committed to creating a sustainable future by protecting natural ecosystems, promoting renewable energy, and empowering communities to take environmental action.</p>
-                    <p>Founded in 2010, we've grown from a small grassroots organization to an international network with over 50,000 members across 120 countries.</p>
-                    <p>Our approach combines scientific research, community engagement, and policy advocacy to address the most pressing environmental challenges of our time.</p>
-                    <a href="#" class="btn">Learn More</a>
-                </div>
+          </div>
+
+          <!-- Key Stats -->
+          <div class="grid grid-cols-3 gap-6 pt-2 max-w-xl">
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold font-mono text-white">180<span class="text-signal-500">+</span></div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-1">覆盖国家与地区</div>
             </div>
-            <div class="stats">
-                <div class="stat-item">
-                    <i class="fas fa-tree"></i>
-                    <h3 class="counter" data-target="2500000">0</h3>
-                    <p>Trees Planted</p>
-                </div>
-                <div class="stat-item">
-                    <i class="fas fa-users"></i>
-                    <h3 class="counter" data-target="50000">0</h3>
-                    <p>Active Members</p>
-                </div>
-                <div class="stat-item">
-                    <i class="fas fa-globe-americas"></i>
-                    <h3 class="counter" data-target="120">0</h3>
-                    <p>Countries Reached</p>
-                </div>
-                <div class="stat-item">
-                    <i class="fas fa-recycle"></i>
-                    <h3 class="counter" data-target="1500">0</h3>
-                    <p>Cleanup Projects</p>
-                </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold font-mono text-white">99.4<span class="text-signal-500">%</span></div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-1">干线准点交付率</div>
             </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold font-mono text-white">450<span class="text-signal-500">K</span></div>
+              <div class="text-xs sm:text-sm text-slate-400 mt-1">年均处理标准箱 (TEU)</div>
+            </div>
+          </div>
         </div>
-    </section>
 
-    <!-- Initiatives Section -->
-    <section class="initiatives" id="initiatives">
-        <div class="container">
-            <div class="section-title">
-                <h2>Our Initiatives</h2>
-                <p>Discover the key programs and projects we're implementing to protect our planet.</p>
+        <!-- Right Column: Live Global Telemetry & Vector Route Map -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-navy-800/60 backdrop-blur-xl border border-white/15 rounded-2xl p-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+              <div>
+                <div class="text-xs font-mono text-slate-400">LIVE DISPATCH TELEMETRY</div>
+                <div class="text-sm font-semibold text-white mt-0.5">亚欧 / 跨太平洋干线实时态势</div>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-mono">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                ONLINE
+              </span>
             </div>
-            <div class="initiatives-grid">
-                <div class="initiative-card">
-                    <div class="initiative-img">
-                        <img src="https://dialogue.earth/content/uploads/2021/04/lessons-from-the-rush-to-reforest-china-dialogue-2400x1599.jpg" alt="Reforestation">
-                    </div>
-                    <div class="initiative-content">
-                        <h3>Global Reforestation</h3>
-                        <p>Planting millions of trees worldwide to restore ecosystems, combat climate change, and protect biodiversity.</p>
-                        <a href="#" class="btn">Learn More</a>
-                    </div>
+
+            <!-- Stylized SVG Shipping Route Network -->
+            <div class="relative bg-navy-950/80 rounded-xl border border-white/10 p-4 overflow-hidden">
+              <svg viewBox="0 0 420 210" class="w-full h-auto">
+                <!-- Subtle grid -->
+                <defs>
+                  <linearGradient id="routeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#FF5A1F" />
+                    <stop offset="100%" stop-color="#38BDF8" />
+                  </linearGradient>
+                </defs>
+                <!-- Abstract Continents Silhouette -->
+                <path d="M25,65 Q55,40 95,55 T150,70 Q175,95 155,125 T95,140 Q50,130 25,100 Z" fill="#0F223D" opacity="0.7" />
+                <path d="M185,45 Q235,30 280,55 T335,65 Q360,95 330,135 T245,145 Q200,125 185,85 Z" fill="#0F223D" opacity="0.7" />
+                <path d="M335,125 Q375,115 395,145 T375,180 Q340,175 335,145 Z" fill="#0F223D" opacity="0.6" />
+
+                <!-- Shipping Arcs -->
+                <path d="M295,95 Q210,25 115,82" fill="none" stroke="rgba(255,90,31,0.25)" stroke-width="2" />
+                <path d="M295,95 Q210,25 115,82" fill="none" stroke="url(#routeGrad)" stroke-width="2" class="route-dash" />
+
+                <path d="M295,95 Q255,145 195,115" fill="none" stroke="rgba(56,189,248,0.25)" stroke-width="1.8" />
+                <path d="M295,95 Q255,145 195,115" fill="none" stroke="#38BDF8" stroke-width="1.8" class="route-dash" />
+
+                <path d="M295,95 Q340,120 365,145" fill="none" stroke="rgba(255,90,31,0.3)" stroke-width="1.5" />
+                <path d="M295,95 Q340,120 365,145" fill="none" stroke="#FF5A1F" stroke-width="1.5" class="route-dash" />
+
+                <!-- Hub Nodes -->
+                <!-- Shanghai -->
+                <g transform="translate(295, 95)">
+                  <circle r="10" fill="#FF5A1F" opacity="0.25" class="beacon-ring"></circle>
+                  <circle r="4.5" fill="#FF5A1F"></circle>
+                  <text x="10" y="-6" fill="#FFFFFF" font-size="9" font-family="JetBrains Mono">SHA 上海港</text>
+                </g>
+                <!-- Rotterdam -->
+                <g transform="translate(115, 82)">
+                  <circle r="4" fill="#38BDF8"></circle>
+                  <text x="-30" y="-10" fill="#CBD5E1" font-size="9" font-family="JetBrains Mono">RTM 鹿特丹</text>
+                </g>
+                <!-- Dubai -->
+                <g transform="translate(195, 115)">
+                  <circle r="3.5" fill="#38BDF8"></circle>
+                  <text x="-18" y="16" fill="#CBD5E1" font-size="8.5" font-family="JetBrains Mono">DXB 迪拜</text>
+                </g>
+                <!-- Singapore -->
+                <g transform="translate(365, 145)">
+                  <circle r="3.5" fill="#FF5A1F"></circle>
+                  <text x="-48" y="16" fill="#CBD5E1" font-size="8.5" font-family="JetBrains Mono">SIN 新加坡</text>
+                </g>
+              </svg>
+
+              <div class="mt-3 pt-3 border-t border-white/10 grid grid-cols-2 gap-3 text-xs">
+                <div class="bg-white/5 rounded-lg p-2.5">
+                  <div class="text-slate-400">当前在途航班/船舶</div>
+                  <div class="font-mono text-base font-bold text-white mt-0.5">1,284 <span class="text-xs font-normal text-emerald-400">班次</span></div>
                 </div>
-                <div class="initiative-card">
-                    <div class="initiative-img">
-                        <img src="https://images.unsplash.com/photo-1621451537084-482c73073a0f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" alt="Ocean Conservation">
-                    </div>
-                    <div class="initiative-content">
-                        <h3>Ocean Conservation</h3>
-                        <p>Protecting marine ecosystems, reducing plastic pollution, and promoting sustainable fishing practices.</p>
-                        <a href="#" class="btn">Learn More</a>
-                    </div>
+                <div class="bg-white/5 rounded-lg p-2.5">
+                  <div class="text-slate-400">平均清关放行耗时</div>
+                  <div class="font-mono text-base font-bold text-white mt-0.5">2.4 <span class="text-xs font-normal text-signal-400">小时</span></div>
                 </div>
-                <div class="initiative-card">
-                    <div class="initiative-img">
-                        <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80" alt="Renewable Energy">
-                    </div>
-                    <div class="initiative-content">
-                        <h3>Renewable Energy</h3>
-                        <p>Promoting solar, wind, and other clean energy sources to reduce dependence on fossil fuels.</p>
-                        <a href="#" class="btn">Learn More</a>
-                    </div>
-                </div>
+              </div>
             </div>
+
+            <!-- Live Ticker -->
+            <div class="mt-4 space-y-2.5 text-xs">
+              <div class="flex items-center justify-between bg-navy-950/60 px-3.5 py-2.5 rounded-lg border border-white/5">
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="ship" class="w-4 h-4 text-signal-500"></i>
+                  <span class="text-slate-200 font-mono">COSCO STAR V.241E</span>
+                </div>
+                <span class="text-emerald-400 font-mono">上海 → 汉堡 · 航行中</span>
+              </div>
+              <div class="flex items-center justify-between bg-navy-950/60 px-3.5 py-2.5 rounded-lg border border-white/5">
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="plane" class="w-4 h-4 text-sky-400"></i>
+                  <span class="text-slate-200 font-mono">CA1045 CARGO</span>
+                </div>
+                <span class="text-sky-400 font-mono">深圳 → 法兰克福 · 已落地</span>
+              </div>
+            </div>
+          </div>
         </div>
-    </section>
 
-    <!-- CTA Section -->
-    <section class="cta" id="get-involved">
-        <div class="container">
-            <h2>Join Our Global Movement</h2>
-            <p>Together, we can create a sustainable future for generations to come. Every action counts, no matter how small.</p>
-            <a href="#" class="btn">Become a Member</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE SERVICES SECTION -->
+  <section id="services" class="py-20 lg:py-24 bg-steel-50 bg-light-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 reveal">
+        <div>
+          <span class="text-xs font-mono font-bold tracking-widest text-signal-500 uppercase">CORE CAPABILITIES</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">全链路国际物流核心业务</h2>
         </div>
-    </section>
+        <p class="text-slate-600 max-w-md text-sm sm:text-base">
+          针对大宗贸易、精密制造与跨境电商客户，提供多式联运与全托管供应链方案。
+        </p>
+      </div>
 
-    <!-- Footer -->
-    <footer id="contact">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <h3>Green Network</h3>
-                    <p>We are dedicated to protecting our planet through collaborative action, education, and sustainable solutions.</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                    </div>
-                </div>
-                <div class="footer-column">
-                    <h3>Quick Links</h3>
-                    <ul class="footer-links">
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#about">About Us</a></li>
-                        <li><a href="#initiatives">Initiatives</a></li>
-                        <li><a href="#get-involved">Get Involved</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Our Programs</h3>
-                    <ul class="footer-links">
-                        <li><a href="#">Reforestation</a></li>
-                        <li><a href="#">Ocean Cleanup</a></li>
-                        <li><a href="#">Wildlife Protection</a></li>
-                        <li><a href="#">Climate Education</a></li>
-                        <li><a href="#">Sustainable Agriculture</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Contact Us</h3>
-                    <p><i class="fas fa-map-marker-alt"></i> Copper Creek Drive, New York</p>
-                    <p><i class="fas fa-phone"></i> +1 (312) 171-0771</p>
-                    <p><i class="fas fa-envelope"></i> support@greennetwork.org</p>
-                </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Service 1 -->
+        <div class="reveal group bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-signal-500/40 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-navy-900 text-white flex items-center justify-center mb-6 group-hover:bg-signal-500 transition-colors">
+              <i data-lucide="ship" class="w-6 h-6"></i>
             </div>
-            <div class="copyright">
-                <p>&copy; 2025 Green Network. All rights reserved.</p>
-            </div>
+            <h3 class="text-xl font-bold text-navy-900 mb-3">国际海运 FCL / LCL</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              与马士基、中远海运等船司深度签约，保障旺季舱位与稳定运价，覆盖美西、欧基、东南亚及中东主要港口。
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-500">
+            <span>时效: 14-32 天</span>
+            <a href="#quote" onclick="presetQuote('sea_fcl')" class="text-signal-500 font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+              测算运价 <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
         </div>
-    </footer>
 
-    <script>
-        // Mobile Menu Toggle
-        document.querySelector('.mobile-menu').addEventListener('click', function() {
-            document.querySelector('nav ul').classList.toggle('active');
-        });
+        <!-- Service 2 -->
+        <div class="reveal group bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-signal-500/40 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-navy-900 text-white flex items-center justify-center mb-6 group-hover:bg-signal-500 transition-colors">
+              <i data-lucide="plane-takeoff" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-navy-900 mb-3">全球空运专线</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              包机与固定板位资源，支持高价值电子产品、生鲜冷链及紧急补货需求，机场直提直派，最快 48 小时门到门。
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-500">
+            <span>时效: 2-5 天</span>
+            <a href="#quote" onclick="presetQuote('air')" class="text-signal-500 font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+              测算运价 <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
 
-        // Counter Animation
-        function animateCounters() {
-            const counters = document.querySelectorAll('.counter');
-            const speed = 200; // The lower the slower
-            
-            counters.forEach(counter => {
-                const target = +counter.getAttribute('data-target');
-                const count = +counter.innerText;
-                
-                const inc = target / speed;
-                
-                if(count < target) {
-                    counter.innerText = Math.ceil(count + inc);
-                    setTimeout(animateCounters, 1);
-                } else {
-                    counter.innerText = target;
-                }
-            });
+        <!-- Service 3 -->
+        <div class="reveal group bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-signal-500/40 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-navy-900 text-white flex items-center justify-center mb-6 group-hover:bg-signal-500 transition-colors">
+              <i data-lucide="train-front" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-navy-900 mb-3">中欧班列与卡航</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              贯通西安、成都、义乌至杜伊斯堡、马拉舍维奇等欧洲腹地，兼顾空运速度与海运成本，全天候稳定发车。
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-500">
+            <span>时效: 15-20 天</span>
+            <a href="#quote" onclick="presetQuote('rail')" class="text-signal-500 font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+              测算运价 <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="reveal group bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-signal-500/40 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-navy-900 text-white flex items-center justify-center mb-6 group-hover:bg-signal-500 transition-colors">
+              <i data-lucide="warehouse" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-navy-900 mb-3">智能海外仓与清关</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              美西、德国、日本等 18 座自营监管仓，提供一件代发、FBA 中转、退换货质检及当地合规清关缴税服务。
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-500">
+            <span>仓储: 120万+ m²</span>
+            <a href="#network" class="text-signal-500 font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+              查看仓网 <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE WAYBILL TRACKING SECTION -->
+  <section id="tracking" class="py-20 bg-white border-y border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+        <span class="text-xs font-mono font-bold tracking-widest text-signal-500 uppercase">REAL-TIME TRACKING</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">全程可视化运单追踪</h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">
+          实时同步船司 AIS、航班动态及海关放行节点，精准掌握货物每一公里位置。
+        </p>
+      </div>
+
+      <!-- Search Box -->
+      <div class="bg-steel-50 border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm reveal">
+        <form onsubmit="handleSectionTrack(event)" class="flex flex-col sm:flex-row gap-3">
+          <input
+            id="section-track-input"
+            type="text"
+            value="SP2026120388"
+            placeholder="请输入运单号..."
+            class="flex-1 px-4 py-3.5 bg-white border border-slate-300 rounded-xl font-mono text-sm text-navy-900 focus:outline-none focus:border-signal-500"
+          />
+          <button type="submit" class="px-7 py-3.5 bg-navy-900 hover:bg-signal-500 text-white font-semibold rounded-xl transition-colors flex items-center justify-center gap-2">
+            <i data-lucide="search" class="w-4 h-4"></i>
+            <span>查询轨迹</span>
+          </button>
+        </form>
+
+        <!-- Result Panel -->
+        <div id="tracking-result" class="mt-6 bg-white rounded-xl border border-slate-200 p-5 sm:p-7">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE FREIGHT QUOTE CALCULATOR -->
+  <section id="quote" class="py-20 lg:py-24 bg-navy-900 text-white relative overflow-hidden">
+    <div class="absolute inset-0 bg-tech-grid opacity-60 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+
+        <!-- Left Info -->
+        <div class="lg:col-span-5 space-y-6 reveal">
+          <span class="text-xs font-mono font-bold tracking-widest text-signal-400 uppercase">INSTANT QUOTATION</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">
+            智能运费在线估算<br />
+            透明报价，无隐形附加费
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            输入起运港、目的区域与货物参数，系统基于最新合约运价与燃油附加费指数，为您即时生成参考报价与预计航程。
+          </p>
+
+          <div class="space-y-4 pt-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-8 h-8 rounded-lg bg-signal-500/20 text-signal-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white text-sm">锁价保舱承诺</h4>
+                <p class="text-xs text-slate-400 mt-1">确认订舱后运价锁定 14 天，旺季不甩柜、不临时加价。</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3.5">
+              <div class="w-8 h-8 rounded-lg bg-signal-500/20 text-signal-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="file-check-2" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white text-sm">合规单证预审</h4>
+                <p class="text-xs text-slate-400 mt-1">专业关务团队提前审核箱单发票与原产地证，降低查验率。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Calculator Card -->
+        <div class="lg:col-span-7 bg-white text-navy-900 rounded-2xl p-6 sm:p-8 shadow-2xl reveal">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1.5">运输方式</label>
+              <select id="q-mode" onchange="calculateQuote()" class="w-full px-3.5 py-2.5 bg-steel-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-signal-500">
+                <option value="sea_fcl">国际海运整柜 (FCL)</option>
+                <option value="sea_lcl">国际海运拼箱 (LCL)</option>
+                <option value="air">全球空运专线 (Air)</option>
+                <option value="rail">中欧班列铁路 (Rail)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1.5">起运枢纽</label>
+              <select id="q-origin" onchange="calculateQuote()" class="w-full px-3.5 py-2.5 bg-steel-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-signal-500">
+                <option value="SHA">上海港 / 浦东机场 (SHA)</option>
+                <option value="SZX">深圳盐田 / 宝安机场 (SZX)</option>
+                <option value="NGB">宁波舟山港 (NGB)</option>
+                <option value="TAO">青岛港 (TAO)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1.5">目的区域</label>
+              <select id="q-dest" onchange="calculateQuote()" class="w-full px-3.5 py-2.5 bg-steel-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-signal-500">
+                <option value="EU">欧洲基本港 / 西欧 (EU)</option>
+                <option value="NA">北美西岸 / 美东 (NA)</option>
+                <option value="SEA">东南亚及日韩 (APAC)</option>
+                <option value="ME">中东迪拜 / 沙特 (MENA)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1.5">货物属性</label>
+              <select id="q-type" onchange="calculateQuote()" class="w-full px-3.5 py-2.5 bg-steel-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:border-signal-500">
+                <option value="general">普通贸易货物 (General)</option>
+                <option value="battery">带电 / 敏感货物 (DG/Battery)</option>
+                <option value="cold">恒温冷链货物 (Cold Chain)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1.5">货物总重 (kg)</label>
+              <input id="q-weight" type="number" min="1" value="500" oninput="calculateQuote()" class="w-full px-3.5 py-2.5 bg-steel-50 border border-slate-200 rounded-xl text-sm font-mono focus:outline-none focus:border-signal-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1.5">货物体积 (CBM / m³)</label>
+              <input id="q-volume" type="number" min="0.1" step="0.1" value="2.5" oninput="calculateQuote()" class="w-full px-3.5 py-2.5 bg-steel-50 border border-slate-200 rounded-xl text-sm font-mono focus:outline-none focus:border-signal-500" />
+            </div>
+          </div>
+
+          <!-- Quote Result Output -->
+          <div class="mt-6 p-5 bg-navy-950 text-white rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-mono text-slate-400">ESTIMATED FREIGHT RANGE</div>
+              <div id="q-price" class="text-2xl sm:text-3xl font-extrabold font-mono text-signal-400 mt-1">¥ 4,850 - 5,400</div>
+              <div id="q-meta" class="text-xs text-slate-300 mt-1.5 font-mono">预计航程: 24-28 天 · 计费参考: 2.5 CBM</div>
+            </div>
+            <button onclick="openContactModal(true)" class="px-5 py-3 bg-signal-500 hover:bg-signal-600 text-white text-sm font-semibold rounded-xl transition-colors whitespace-nowrap">
+              获取正式报价单
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GLOBAL NETWORK SECTION -->
+  <section id="network" class="py-20 bg-steel-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4 reveal">
+        <div>
+          <span class="text-xs font-mono font-bold tracking-widest text-signal-500 uppercase">GLOBAL INFRASTRUCTURE</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">四大核心区域枢纽网络</h2>
+        </div>
+        <!-- Region Tabs -->
+        <div class="flex flex-wrap gap-2" id="region-tabs">
+          <button onclick="selectRegion('apac')" data-region="apac" class="region-tab px-4 py-2 rounded-lg text-sm font-semibold bg-navy-900 text-white transition-all">亚太枢纽</button>
+          <button onclick="selectRegion('eu')" data-region="eu" class="region-tab px-4 py-2 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-navy-900 transition-all">欧洲干线</button>
+          <button onclick="selectRegion('na')" data-region="na" class="region-tab px-4 py-2 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-navy-900 transition-all">北美网络</button>
+          <button onclick="selectRegion('me')" data-region="me" class="region-tab px-4 py-2 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-navy-900 transition-all">中东非通道</button>
+        </div>
+      </div>
+
+      <!-- Region Content -->
+      <div id="region-card" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm grid lg:grid-cols-12 gap-8 items-center reveal">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- DIGITAL ADVANTAGES -->
+  <section id="advantages" class="py-20 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="text-xs font-mono font-bold tracking-widest text-signal-500 uppercase">DIGITAL SUPPLY CHAIN</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">为什么选择星港智运</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-7 rounded-2xl bg-steel-50 border border-slate-200/80 reveal">
+          <div class="w-11 h-11 rounded-xl bg-signal-500/10 text-signal-500 flex items-center justify-center mb-5">
+            <i data-lucide="cpu" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold text-navy-900 mb-2">API / EDI 系统无缝对接</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            支持与 ERP、WMS 及主流跨境电商平台自动同步订单、电子面单与轨迹节点，大幅降低人工操作失误。
+          </p>
+        </div>
+
+        <div class="p-7 rounded-2xl bg-steel-50 border border-slate-200/80 reveal">
+          <div class="w-11 h-11 rounded-xl bg-signal-500/10 text-signal-500 flex items-center justify-center mb-5">
+            <i data-lucide="radar" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold text-navy-900 mb-2">AI 航线异常预警</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            基于气象、港口拥堵指数与海关查验大数据，提前 72 小时预警潜在延误并自动推荐备选转运方案。
+          </p>
+        </div>
+
+        <div class="p-7 rounded-2xl bg-steel-50 border border-slate-200/80 reveal">
+          <div class="w-11 h-11 rounded-xl bg-signal-500/10 text-signal-500 flex items-center justify-center mb-5">
+            <i data-lucide="headset" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold text-navy-900 mb-2">专属客户成功团队</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            一对一配备航线专家与关务顾问，突发情况 15 分钟内响应，保障企业供应链连续稳定运转。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="py-16 bg-signal-500 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">准备好优化您的全球物流成本了吗？</h2>
+        <p class="text-white/90 text-sm sm:text-base mt-2">立即预约供应链专家，免费获取定制化航线诊断与阶梯合约报价。</p>
+      </div>
+      <button onclick="openContactModal()" class="px-8 py-4 bg-navy-950 hover:bg-navy-900 text-white font-bold rounded-xl shadow-xl transition-all whitespace-nowrap flex items-center gap-2">
+        <span>立即预约顾问</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy-950 text-slate-400 pt-16 pb-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-9 h-9 rounded-lg bg-signal-500 flex items-center justify-center">
+              <i data-lucide="compass" class="w-5 h-5 text-white"></i>
+            </div>
+            <div>
+              <div class="text-white font-bold text-base">星港智运</div>
+              <div class="text-[10px] font-mono tracking-widest text-slate-500">STARPORT LOGISTICS</div>
+            </div>
+          </div>
+          <p class="text-xs leading-relaxed text-slate-400">
+            致力于成为全球领先的数字化国际物流与供应链基础设施服务商，让跨境贸易更高效、更可靠。
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold text-sm mb-4">物流服务</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="#services" class="hover:text-white transition-colors">国际海运整柜 / 拼箱</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors">全球空运与包机专线</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors">中欧班列与跨境卡航</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors">海外仓储与合规清关</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold text-sm mb-4">客户支持</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="#tracking" class="hover:text-white transition-colors">实时运单追踪</a></li>
+            <li><a href="#quote" class="hover:text-white transition-colors">在线运费估算</a></li>
+            <li><a href="#network" class="hover:text-white transition-colors">全球港口与仓库网络</a></li>
+            <li><button onclick="openContactModal()" class="hover:text-white transition-colors">大客户方案定制</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold text-sm mb-4">联系我们</h4>
+          <ul class="space-y-2.5 text-xs font-mono">
+            <li class="flex items-center gap-2 text-slate-300">
+              <i data-lucide="phone" class="w-3.5 h-3.5 text-signal-500"></i>
+              400-880-9527
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="mail" class="w-3.5 h-3.5 text-signal-500"></i>
+              dispatch@starport-logistics.com
+            </li>
+            <li class="flex items-start gap-2 font-sans">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-signal-500 shrink-0 mt-0.5"></i>
+              <span>中国（上海）自由贸易试验区临港新片区港城广场 3 号楼</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div>© 2026 星港智运国际物流有限公司 (Starport Logistics Co., Ltd.) 版权所有</div>
+        <div class="font-mono">沪ICP备2026008899号 · NVOCC无船承运人资质</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CONTACT / QUOTE MODAL -->
+  <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/80 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative animate-[fadeIn_0.2s_ease]">
+      <button onclick="closeContactModal()" class="absolute right-5 top-5 text-slate-400 hover:text-navy-900" aria-label="关闭弹窗">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="text-xs font-mono font-bold text-signal-500 uppercase">REQUEST A PROPOSAL</div>
+      <h3 class="text-2xl font-bold text-navy-900 mt-1">获取专属物流方案与报价</h3>
+      <p id="modal-quote-summary" class="text-xs text-slate-500 mt-2 hidden bg-steel-50 p-3 rounded-lg border border-slate-200 font-mono"></p>
+
+      <form onsubmit="submitInquiry(event)" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">企业名称 / 联系人 *</label>
+          <input required type="text" placeholder="例如：华星科技 · 张先生" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-signal-500" />
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">联系电话 *</label>
+            <input required type="tel" placeholder="138-xxxx-xxxx" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-signal-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">企业邮箱</label>
+            <input type="email" placeholder="name@company.com" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-signal-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">运输需求说明</label>
+          <textarea rows="3" placeholder="请简述起运地、目的地、货物品名及月均货量..." class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:border-signal-500"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3.5 bg-signal-500 hover:bg-signal-600 text-white font-semibold rounded-xl transition-colors">
+          提交需求（15分钟内响应）
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-navy-900 text-white px-5 py-3.5 rounded-xl shadow-2xl border border-white/15 flex items-center gap-3 text-sm">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+    <span id="toast-msg">操作成功</span>
+  </div>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+    document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+    // Mock Waybill Database
+    const trackingDB = {
+      'SP2026120388': {
+        id: 'SP2026120388',
+        mode: '国际海运整柜 (40HQ)',
+        route: '中国上海 (SHA) → 德国汉堡 (HAM)',
+        vessel: 'COSCO STAR V.241E',
+        status: '干线航行中',
+        eta: '2026-12-18',
+        weight: '18,450 kg',
+        steps: [
+          { title: '工厂装柜与提箱进港', time: '2026-11-26 14:20', loc: '上海洋山深水港', done: true },
+          { title: '出口报关查验放行', time: '2026-11-27 19:05', loc: '洋山海关放行中心', done: true },
+          { title: '大船离港开航 (ATD)', time: '2026-11-28 06:30', loc: '东海航道', done: true },
+          { title: '途经苏伊士运河锚地', time: '2026-12-03 08:15', loc: 'Suez Canal · 当前位置', current: true },
+          { title: '目的港清关与卡车派送', time: '预计 2026-12-18', loc: '德国汉堡港', done: false }
+        ]
+      },
+      'SP2026119042': {
+        id: 'SP2026119042',
+        mode: '全球空运专线 (Air Cargo)',
+        route: '中国深圳 (SZX) → 德国法兰克福 (FRA)',
+        vessel: 'CA1045 全货机',
+        status: '目的港清关完成',
+        eta: '2026-12-04',
+        weight: '1,240 kg',
+        steps: [
+          { title: '深圳宝安国际货站收运', time: '2026-12-01 09:10', loc: '深圳宝安机场', done: true },
+          { title: '航空安检与出口放行', time: '2026-12-01 16:40', loc: '深圳机场海关', done: true },
+          { title: '航班起飞直达欧洲', time: '2026-12-02 01:15', loc: 'CA1045 货机', done: true },
+          { title: '落地法兰克福并完成清关', time: '2026-12-03 07:50', loc: 'FRA Cargo City', current: true },
+          { title: '当地快递末端派送签收', time: '预计 2026-12-04', loc: '慕尼黑收货仓', done: false }
+        ]
+      },
+      'SP2026120115': {
+        id: 'SP2026120115',
+        mode: '中欧班列铁路 (Block Train)',
+        route: '中国西安 (XIY) → 波兰马拉舍维奇 (MAL)',
+        vessel: 'CR-EXP X8015',
+        status: '跨境换装运行中',
+        eta: '2026-12-11',
+        weight: '12,800 kg',
+        steps: [
+          { title: '西安国际港站集结发车', time: '2026-11-25 11:00', loc: '西安国际港务区', done: true },
+          { title: '阿拉山口口岸出境换轨', time: '2026-11-29 15:30', loc: '阿拉山口口岸', done: true },
+          { title: '途经哈萨克斯坦干线', time: '2026-12-03 06:00', loc: '中亚铁路走廊', current: true },
+          { title: '波兰马拉舍维奇清关分拨', time: '预计 2026-12-09', loc: 'Malaszewicze', done: false },
+          { title: '欧洲卡车门到门送达', time: '预计 2026-12-11', loc: '华沙分拨中心', done: false }
+        ]
+      }
+    };
+
+    function renderTracking(code) {
+      const cleanCode = (code || '').trim().toUpperCase();
+      const container = document.getElementById('tracking-result');
+      const data = trackingDB[cleanCode];
+
+      if (!data) {
+        container.innerHTML = `
+          <div class="text-center py-8">
+            <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="alert-circle" class="w-6 h-6"></i>
+            </div>
+            <div class="font-bold text-navy-900">未找到单号 "${cleanCode || '空'}" 的实时记录</div>
+            <p class="text-xs text-slate-500 mt-1.5">请检查单号是否正确，或点击下方示例单号体验追踪功能：</p>
+            <div class="mt-4 flex flex-wrap justify-center gap-2">
+              <button onclick="quickTrack('SP2026120388')" class="px-3 py-1.5 text-xs font-mono bg-steel-100 hover:bg-signal-500 hover:text-white rounded-lg transition-colors">SP2026120388</button>
+              <button onclick="quickTrack('SP2026119042')" class="px-3 py-1.5 text-xs font-mono bg-steel-100 hover:bg-signal-500 hover:text-white rounded-lg transition-colors">SP2026119042</button>
+              <button onclick="quickTrack('SP2026120115')" class="px-3 py-1.5 text-xs font-mono bg-steel-100 hover:bg-signal-500 hover:text-white rounded-lg transition-colors">SP2026120115</button>
+            </div>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      const stepsHtml = data.steps.map(s => `
+        <div class="relative pl-7 pb-6 last:pb-0 border-l-2 ${s.done || s.current ? 'border-signal-500' : 'border-slate-200'}">
+          <span class="absolute -left-[9px] top-0.5 w-4 h-4 rounded-full border-2 ${
+            s.current ? 'bg-signal-500 border-signal-500 ring-4 ring-signal-500/20' :
+            s.done ? 'bg-navy-900 border-navy-900' : 'bg-white border-slate-300'
+          }"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div class="font-semibold text-sm ${s.current ? 'text-signal-600' : s.done ? 'text-navy-900' : 'text-slate-400'}">${s.title}</div>
+            <div class="font-mono text-xs text-slate-500">${s.time}</div>
+          </div>
+          <div class="text-xs text-slate-500 mt-0.5">${s.loc}</div>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-100">
+          <div>
+            <div class="flex items-center gap-3">
+              <span class="font-mono font-bold text-lg text-navy-900">${data.id}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-signal-500/10 text-signal-600">${data.status}</span>
+            </div>
+            <div class="text-sm text-slate-600 mt-1">${data.route}</div>
+          </div>
+          <div class="grid grid-cols-3 gap-4 text-xs bg-steel-50 px-4 py-2.5 rounded-xl">
+            <div><span class="text-slate-400 block">运输方式</span><span class="font-semibold text-navy-900">${data.mode}</span></div>
+            <div><span class="text-slate-400 block">载具/航次</span><span class="font-mono font-semibold text-navy-900">${data.vessel}</span></div>
+            <div><span class="text-slate-400 block">预计抵达</span><span class="font-mono font-semibold text-emerald-600">${data.eta}</span></div>
+          </div>
+        </div>
+        <div class="ml-2">${stepsHtml}</div>
+      `;
+    }
+
+    function quickTrack(code) {
+      document.getElementById('hero-track-input').value = code;
+      document.getElementById('section-track-input').value = code;
+      renderTracking(code);
+      document.getElementById('tracking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function handleHeroTrack(e) {
+      e.preventDefault();
+      const val = document.getElementById('hero-track-input').value || 'SP2026120388';
+      quickTrack(val);
+    }
+
+    function handleSectionTrack(e) {
+      e.preventDefault();
+      const val = document.getElementById('section-track-input').value;
+      renderTracking(val);
+    }
+
+    // Initialize default tracking card
+    renderTracking('SP2026120388');
+
+    // Quote Calculator Logic
+    function presetQuote(mode) {
+      document.getElementById('q-mode').value = mode;
+      calculateQuote();
+    }
+
+    function calculateQuote() {
+      const mode = document.getElementById('q-mode').value;
+      const dest = document.getElementById('q-dest').value;
+      const type = document.getElementById('q-type').value;
+      const weight = Math.max(1, parseFloat(document.getElementById('q-weight').value) || 100);
+      const volume = Math.max(0.1, parseFloat(document.getElementById('q-volume').value) || 1);
+
+      const destFactor = { EU: 1.15, NA: 1.25, SEA: 0.65, ME: 1.05 }[dest] || 1;
+      const typeFactor = { general: 1.0, battery: 1.28, cold: 1.45 }[type] || 1;
+
+      let low = 0, high = 0, days = '', ref = '';
+
+      if (mode === 'sea_fcl') {
+        const base = volume > 28 ? 19500 : 12800; // 40HQ vs 20GP estimate
+        low = Math.round(base * destFactor * typeFactor);
+        high = Math.round(low * 1.12);
+        days = dest === 'SEA' ? '5-9 天' : '22-30 天';
+        ref = volume > 28 ? '建议柜型: 40HQ' : '建议柜型: 20GP';
+      } else if (mode === 'sea_lcl') {
+        const cbm = Math.max(volume, weight / 1000);
+        low = Math.round(cbm * 1150 * destFactor * typeFactor);
+        high = Math.round(low * 1.15);
+        days = dest === 'SEA' ? '7-12 天' : '25-33 天';
+        ref = `计费体积: ${cbm.toFixed(1)} CBM`;
+      } else if (mode === 'air') {
+        const volWeight = volume * 167;
+        const chargeWeight = Math.max(weight, volWeight);
+        low = Math.round(chargeWeight * 28 * destFactor * typeFactor);
+        high = Math.round(low * 1.14);
+        days = '3-5 天';
+        ref = `计费重: ${Math.round(chargeWeight)} kg`;
+      } else {
+        const cbm = Math.max(volume, weight / 500);
+        low = Math.round(cbm * 2400 * destFactor * typeFactor);
+        high = Math.round(low * 1.12);
+        days = '15-19 天';
+        ref = `班列计费: ${cbm.toFixed(1)} CBM`;
+      }
+
+      document.getElementById('q-price').textContent = `¥ ${low.toLocaleString()} - ${high.toLocaleString()}`;
+      document.getElementById('q-meta').textContent = `预计航程: ${days} · ${ref}`;
+    }
+    calculateQuote();
+
+    // Global Network Region Switcher
+    const regions = {
+      apac: {
+        title: '亚太核心枢纽网络 (APAC Hub)',
+        desc: '依托上海、深圳、宁波、香港及新加坡五大深水良港与国际航空枢纽，构建 48 小时区域极速分拨圈，全面覆盖东盟、日韩及澳新市场。',
+        hubs: ['上海洋山自动化码头', '深圳盐田港 / 宝安机场', '新加坡樟宜物流园', '东京 / 大阪保税仓'],
+        metrics: [
+          { label: '自营保税/监管仓面积', val: '520,000 m²' },
+          { label: '日均处理集装箱', val: '1,400+ TEU' },
+          { label: '区域最快门到门', val: '24-48 小时' }
+        ]
+      },
+      eu: {
+        title: '欧洲全境多式联运网络 (Europe Network)',
+        desc: '打通鹿特丹、汉堡海运基本港与法兰克福空运枢纽，衔接中欧班列波兰马拉舍维奇换装站，自有卡车车队实现西欧 27 国次日达派送。',
+        hubs: ['德国汉堡 / 鹿特丹港', '法兰克福国际航空货站', '杜伊斯堡铁路中心', '英国费利克斯托仓'],
+        metrics: [
+          { label: '欧洲海外仓面积', val: '380,000 m²' },
+          { label: '合规清关口岸', val: '12 个直属口岸' },
+          { label: '西欧卡车干线覆盖', val: '99.2% 邮编区' }
+        ]
+      },
+      na: {
+        title: '北美东西岸双通道网络 (North America)',
+        desc: '锁定洛杉矶/长滩快船专属泊位，搭配美东萨凡纳、纽约港及芝加哥内陆铁路转运，提供极速拆柜、FBA 送仓与大件一件代发。',
+        hubs: ['洛杉矶 / 长滩快船码头', '纽约 / 新泽西枢纽仓', '芝加哥中转中心', '达拉斯南部物流园'],
+        metrics: [
+          { label: '北美自营海外仓', val: '410,000 m²' },
+          { label: '美西快船提柜时效', val: '靠港后 24h 内' },
+          { label: '日均 FBA 派送卡车', val: '180+ 车次' }
+        ]
+      },
+      me: {
+        title: '中东与非洲新兴市场通道 (MENA Corridor)',
+        desc: '以迪拜杰贝阿里港及阿布扎比自贸区为支点，提供海空联运与本地化清关缴税方案，助力中国新能源、基建与消费品企业出海。',
+        hubs: ['迪拜杰贝阿里自贸区', '沙特利雅得内陆港', '阿布扎比哈利法港', '多哈航空转运站'],
+        metrics: [
+          { label: '中东高标仓面积', val: '150,000 m²' },
+          { label: '本地清关直通率', val: '98.7%' },
+          { label: '海湾六国卡派', val: '2-4 天送达' }
+        ]
+      }
+    };
+
+    function selectRegion(key) {
+      document.querySelectorAll('.region-tab').forEach(btn => {
+        const active = btn.dataset.region === key;
+        btn.className = active
+          ? 'region-tab px-4 py-2 rounded-lg text-sm font-semibold bg-navy-900 text-white transition-all'
+          : 'region-tab px-4 py-2 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-navy-900 transition-all';
+      });
+
+      const r = regions[key];
+      document.getElementById('region-card').innerHTML = `
+        <div class="lg:col-span-7 space-y-5">
+          <h3 class="text-2xl font-bold text-navy-900">${r.title}</h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">${r.desc}</p>
+          <div>
+            <div class="text-xs font-mono font-semibold text-slate-400 mb-2.5">KEY HUBS &amp; TERMINALS</div>
+            <div class="grid sm:grid-cols-2 gap-2.5">
+              ${r.hubs.map(h => `
+                <div class="flex items-center gap-2 text-sm text-navy-900 bg-steel-50 px-3.5 py-2.5 rounded-lg border border-slate-100">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-signal-500 shrink-0"></i>
+                  <span>${h}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 bg-navy-950 text-white rounded-xl p-6 space-y-5">
+          <div class="text-xs font-mono text-signal-400">REGIONAL CAPACITY METRICS</div>
+          ${r.metrics.map(m => `
+            <div class="border-b border-white/10 pb-3.5 last:border-0 last:pb-0 flex items-center justify-between">
+              <span class="text-xs text-slate-400">${m.label}</span>
+              <span class="font-mono font-bold text-base text-white">${m.val}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      lucide.createIcons();
+    }
+    selectRegion('apac');
+
+    // Contact Modal
+    function openContactModal(withQuote = false) {
+      const modal = document.getElementById('contact-modal');
+      const summary = document.getElementById('modal-quote-summary');
+      if (withQuote) {
+        const modeText = document.getElementById('q-mode').selectedOptions[0].text;
+        const originText = document.getElementById('q-origin').value;
+        const destText = document.getElementById('q-dest').value;
+        const priceText = document.getElementById('q-price').textContent;
+        summary.textContent = `已关联估算方案：${modeText} | ${originText} → ${destText} | 参考运价 ${priceText}`;
+        summary.classList.remove('hidden');
+      } else {
+        summary.classList.add('hidden');
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeContactModal() {
+      const modal = document.getElementById('contact-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitInquiry(e) {
+      e.preventDefault();
+      closeContactModal();
+      e.target.reset();
+      showToast('需求已提交！专属物流顾问将在 15 分钟内联系您。');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3800);
+    }
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
         }
+      });
+    }, { threshold: 0.12 });
 
-        // Initialize counters when page loads
-        window.addEventListener('load', animateCounters);
-
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if(targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if(targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                    
-                    document.querySelector('nav ul').classList.remove('active');
-                }
-            });
-        });
-    </script>
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
 </body>
-
 </html>
